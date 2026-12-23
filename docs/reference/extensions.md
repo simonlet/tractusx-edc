@@ -53,7 +53,7 @@ Every module of the repository in one line. For how they fit together read
 | [`migrations`](../../edc-extensions/migrations) | Flyway database migrations |
 | [`token-interceptor`](../../edc-extensions/token-interceptor) | Adapts the `Authorization` header between DSP 0.8 and 2025-1 |
 | [`tokenrefresh-handler`](../../edc-extensions/tokenrefresh-handler) | Consumer side token refresh against the provider |
-| [`validators`](../../edc-extensions/validators) | Contract definition checks (access vs usage policy, empty asset selector) |
+| [`validators`](../../edc-extensions/validators) | Contract definition checks (access vs usage policy, empty asset selector), and check that the `assigner` of a contract request is a DID |
 
 ## Data plane extensions
 

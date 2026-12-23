@@ -32,6 +32,7 @@ flowchart TD
 | `404` on a path that should exist | Wrong base path or port | Management is `:8081/management` in the chart, so paths look like `/management/v3/assets`. |
 | `400` when creating a policy | Catena-X policy validation rejected it | The response lists the failing constraint. Compare with [Catena-X policies](../architecture/policies.md): action `access` vs `use`, operator, right operand type (array for `isAnyOf`). |
 | `400` when creating a contract definition | Access policy must have action `access` and contract policy action `use`; or an empty asset selector is blocked | Fix the referenced policies. The empty-selector blocker is controlled by `tx.edc.validator.contractdefinitions.block-empty-asset-selector` (default `false`). |
+| `400` when starting a negotiation | The `assigner` is a BPN or another identifier | Use the provider's DID as the `assigner`.|
 | `400` with a JSON-LD message | A term does not expand to the IRI you expect | Check the `@context`; with `@vocab` every unknown term becomes an EDC term. |
 
 ## The catalog is empty or the request fails
@@ -58,7 +59,7 @@ The detailed identity flow is in [Identity and trust](../architecture/identity-a
 |---|---|
 | The offer in your request is not **identical** to the one in the catalog | Copy the policy from `odrl:hasPolicy` unchanged; add only `assigner` and `target`. |
 | You do not satisfy the contract policy | Check credentials for `FrameworkAgreement` / `Membership`; read `errorDetail` of the negotiation. |
-| Wrong `assigner` | Use the provider's DID (DSP 2025-1) or BPNL (DSP 0.8). |
+| Wrong `assigner` | Use the provider's DID (DSP 2025-1). |
 
 ## Transfers and data access
 
